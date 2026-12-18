@@ -23,7 +23,13 @@ To add a toggle to Control Center, open **Control Center > Edit Controls** and a
 
 ## Development
 
-Open `VPNBar.xcodeproj` in Xcode and run the **VPNBar** scheme. Signing is set to your Apple Development certificate and team `GV6ATLNHPQ`.
+Install [XcodeGen](https://github.com/yonaskolb/XcodeGen) if you don't have it, then generate the Xcode project:
+
+```bash
+xcodegen generate
+```
+
+Open `VPNBar.xcodeproj` in Xcode and run the **VPNBar** scheme (or **VPNBarAppStore** for the sandboxed Mac App Store build). Signing is set to Automatic with team `GV6ATLNHPQ`.
 
 To change the app icon, edit `Design/make-icon.swift`, then run:
 
@@ -33,7 +39,11 @@ swift Design/make-icon.swift Shared/AppIcon.icon
 
 ## Releasing
 
-Pushing a version tag builds, signs and notarizes the app, then publishes a GitHub Release:
+The repository uses the shared workflows from `BisMan-Catholic/.github` for CI builds, TestFlight uploads, and App Store Connect submissions (`build.yml`, `validate.yml`, `draft-release.yml`, `testflight.yml`, and `app-store-release.yml`).
+
+- **TestFlight:** run **Actions → TestFlight → Run workflow** or push a version tag (e.g., `v1.0.0`).
+- **App Store Connect:** run **Actions → App Store Release → Run workflow** with the version to submit.
+- **GitHub Release (direct Sparkle build):** pushing a version tag also builds, signs, and notarizes the direct distribution app via `release.yml`:
 
 ```bash
 git tag v1.0.0

@@ -1,0 +1,114 @@
+name: VPNBar
+
+settings:
+  base:
+    DEVELOPMENT_TEAM: GV6ATLNHPQ
+    APP_BUNDLE_ID: com.donavanbecker.VPNBar
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    MACOSX_DEPLOYMENT_TARGET: "26.0"
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+
+options:
+  bundleIdPrefix: com.donavanbecker
+  createIntermediateGroups: true
+  groupSortPosition: top
+  deploymentTarget:
+    macOS: "26.0"
+
+packages:
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    from: "2.10.1"
+
+schemes:
+  VPNBar:
+    build:
+      targets:
+        VPNBar: all
+    run:
+      config: Debug
+    archive:
+      config: Release
+  VPNBarAppStore:
+    build:
+      targets:
+        VPNBarAppStore: all
+    run:
+      config: Debug
+    archive:
+      config: Release
+
+targets:
+  VPNBar:
+    type: application
+    platform: macOS
+    sources:
+      - path: App
+      - path: Shared
+    dependencies:
+      - package: Sparkle
+      - target: VPNBarControls
+    settings:
+      base:
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_ENTITLEMENTS: Config/App.entitlements
+        COMBINE_HIDPI_IMAGES: YES
+        ENABLE_HARDENED_RUNTIME: YES
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: Config/App-Info.plist
+        INFOPLIST_KEY_CFBundleDisplayName: "VPN Bar"
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
+        INFOPLIST_KEY_LSUIElement: YES
+        LD_RUNPATH_SEARCH_PATHS: "@executable_path/../Frameworks"
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID)
+        PRODUCT_NAME: "VPN Bar"
+
+  VPNBarAppStore:
+    type: application
+    platform: macOS
+    sources:
+      - path: App
+      - path: Shared
+    dependencies:
+      - target: VPNBarControls
+    settings:
+      base:
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_ENTITLEMENTS: Config/AppStore.entitlements
+        COMBINE_HIDPI_IMAGES: YES
+        ENABLE_HARDENED_RUNTIME: YES
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: Config/AppStore-Info.plist
+        INFOPLIST_KEY_CFBundleDisplayName: "VPN Bar"
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
+        INFOPLIST_KEY_LSUIElement: YES
+        LD_RUNPATH_SEARCH_PATHS: "@executable_path/../Frameworks"
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID)
+        PRODUCT_NAME: "VPN Bar"
+      configs:
+        Debug:
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: "DEBUG APPSTORE"
+        Release:
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: "APPSTORE"
+
+  VPNBarControls:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: Controls
+      - path: Shared
+    settings:
+      base:
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_ENTITLEMENTS: Config/Controls.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: Config/Controls-Info.plist
+        INFOPLIST_KEY_CFBundleDisplayName: "VPN Bar"
+        LD_RUNPATH_SEARCH_PATHS: "@executable_path/../Frameworks @executable_path/../../../../Frameworks"
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).Controls
+        PRODUCT_NAME: VPNBarControls
+        SKIP_INSTALL: YES

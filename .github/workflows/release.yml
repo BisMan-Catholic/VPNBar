@@ -50,6 +50,13 @@ jobs:
           security list-keychains -d user -s "$KEYCHAIN"
           rm "$RUNNER_TEMP/certificate.p12"
 
+      - name: Generate Xcode project
+        run: |
+          if ! command -v xcodegen >/dev/null; then
+            brew install xcodegen
+          fi
+          xcodegen generate
+
       - name: Build
         run: |
           xcodebuild build \
