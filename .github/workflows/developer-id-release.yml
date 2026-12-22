@@ -1,4 +1,6 @@
-name: Release
+# Repo-specific: VPN Bar's direct download, signed with Developer ID and updated with
+# Sparkle, which no shared workflow covers (the App Store build uses testflight.yml).
+name: Developer ID release
 
 # Pushing a tag like v1.2.0 builds, signs and notarizes VPN Bar,
 # then publishes it as a GitHub Release. See README.md for the required secrets.

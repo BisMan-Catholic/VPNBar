@@ -43,7 +43,7 @@ The repository uses the shared workflows from `BisMan-Catholic/.github` for CI b
 
 - **TestFlight:** run **Actions → TestFlight → Run workflow** or push a version tag (e.g., `v1.0.0`).
 - **App Store Connect:** run **Actions → App Store Release → Run workflow** with the version to submit.
-- **GitHub Release (direct Sparkle build):** pushing a version tag also builds, signs, and notarizes the direct distribution app via `release.yml`:
+- **GitHub Release (direct Sparkle build):** pushing a version tag also builds, signs, and notarizes the direct distribution app via `developer-id-release.yml`:
 
 ```bash
 git tag v1.0.0
