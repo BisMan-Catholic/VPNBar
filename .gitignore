@@ -23,3 +23,6 @@ xcuserdata/
 # fastlane
 fastlane/report.xml
 fastlane/Preview.html
+
+# Local signing settings (your Team ID)
+Config/Local.xcconfig
