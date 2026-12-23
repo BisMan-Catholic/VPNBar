@@ -60,7 +60,13 @@ jobs:
           xcodegen generate
 
       - name: Build
+        env:
+          TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
+          if [ -z "$TEAM_ID" ]; then
+            echo "::error::Missing secret APPLE_TEAM_ID (the Team ID is no longer in project.yml)."
+            exit 1
+          fi
           xcodebuild build \
             -project VPNBar.xcodeproj \
             -scheme VPNBar \
@@ -70,7 +76,8 @@ jobs:
             CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO \
             OTHER_CODE_SIGN_FLAGS="--timestamp" \
             MARKETING_VERSION="$VERSION" \
-            CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER"
+            CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" \
+            DEVELOPMENT_TEAM="$TEAM_ID"
           APP="$RUNNER_TEMP/build/Build/Products/Release/VPN Bar.app"
           Scripts/sign-app.sh "$APP" "Developer ID Application"
           echo "APP=$APP" >> "$GITHUB_ENV"

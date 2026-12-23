@@ -29,7 +29,7 @@ Install [XcodeGen](https://github.com/yonaskolb/XcodeGen) if you don't have it, 
 xcodegen generate
 ```
 
-Open `VPNBar.xcodeproj` in Xcode and run the **VPNBar** scheme (or **VPNBarAppStore** for the sandboxed Mac App Store build). Signing is set to Automatic with team `GV6ATLNHPQ`.
+Open `VPNBar.xcodeproj` in Xcode and run the **VPNBar** scheme (or **VPNBarAppStore** for the sandboxed Mac App Store build). Signing is set to Automatic. Put your Team ID in `Config/Local.xcconfig` first (copy `Config/Local.xcconfig.example`; it isn't committed), or Xcode asks you to pick a team.
 
 To change the app icon, edit `Design/make-icon.swift`, then run:
 
@@ -57,6 +57,7 @@ git push origin v1.0.0
 
 | Secret | Value |
 |---|---|
+| `APPLE_TEAM_ID` | Your 10-character Team ID (an organization secret works too) |
 | `DEVELOPER_ID_CERTIFICATE_P12` | Your Developer ID Application certificate, exported as `.p12` and base64-encoded |
 | `DEVELOPER_ID_CERTIFICATE_PASSWORD` | The password you set when exporting the `.p12` |
 | `NOTARY_KEY_P8` | An App Store Connect API key (`.p8`), base64-encoded |
