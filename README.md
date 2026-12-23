@@ -1,12 +1,15 @@
 # VPN Bar
 
+[![Build](https://github.com/BisMan-Catholic/VPNBar/actions/workflows/build.yml/badge.svg)](https://github.com/BisMan-Catholic/VPNBar/actions/workflows/build.yml)
+[![Validate](https://github.com/BisMan-Catholic/VPNBar/actions/workflows/validate.yml/badge.svg)](https://github.com/BisMan-Catholic/VPNBar/actions/workflows/validate.yml)
+![macOS 26+](https://img.shields.io/badge/macOS-26%2B-blue)
+![Data Not Collected](https://img.shields.io/badge/data%20collected-none-brightgreen)
+
 Connect to the VPNs configured on your Mac from the menu bar or Control Center.
 
 VPN Bar doesn't store VPN settings of its own. It lists whatever macOS has set up, so VPNs you add in System Settings or through another VPN's app appear automatically.
 
 ## Install
-
-Requires macOS 26 or later.
 
 1. Download the latest zip from [Releases](../../releases).
 2. Unzip it and move **VPN Bar** to Applications.
@@ -20,6 +23,19 @@ To add a toggle to Control Center, open **Control Center > Edit Controls** and a
 - **Notifications:** VPN Bar tells you when a VPN connects, disconnects or drops. Turn this off with **Notify When VPNs Connect or Drop**.
 - **Reconnect Dropped VPNs:** when a VPN you connected through VPN Bar disconnects without you turning it off there, VPN Bar tries to reconnect it three times. This is off until you turn it on. Disconnect from VPN Bar or Control Center so it isn't treated as a drop.
 - **Keyboard shortcut:** press Control-Option-V in any app to connect or disconnect the VPN you used most recently. Turn this off with **Toggle Last VPN with ⌃⌥V**.
+
+## Privacy
+
+VPN Bar doesn't collect anything. It reads the names and status of the VPNs on your Mac and keeps your preferences and connection times on your Mac. The version from GitHub checks GitHub once a day for updates, and the Mac App Store version makes no network connections of its own. There are no analytics, ads or tracking. Read the full [privacy policy](PRIVACY.md).
+
+## Requirements
+
+- Mac with macOS 26 or later
+- At least one VPN set up in System Settings or by a VPN's own app
+
+## Support
+
+Found a bug or have an idea? [Open an issue](https://github.com/BisMan-Catholic/VPNBar/issues). Please leave your VPN servers and account names out of it.
 
 ## Development
 
@@ -70,3 +86,7 @@ git push origin v1.0.0
 Release builds check daily for new versions using [Sparkle](https://sparkle-project.org) and offer to install them. Each release publishes an `appcast.xml` describing itself, and the app reads it from the latest release.
 
 Back up the update signing key. If it's lost, installed copies can't verify new versions, and everyone would need to download the next version by hand.
+
+## License
+
+© 2026 BisMan Catholic. All rights reserved.

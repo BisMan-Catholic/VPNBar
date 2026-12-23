@@ -1,6 +1,6 @@
 # VPN Bar Privacy Policy
 
-_Last updated: November 7, 2026_
+_Last updated: December 23, 2026_
 
 VPN Bar doesn't collect, store, or share any personal data.
 
@@ -24,4 +24,4 @@ VPN Bar contains no analytics, advertising, or tracking.
 
 ## Contact
 
-Questions about this policy: open an issue at https://github.com/donavanbecker/VPNBar/issues.
+Questions about this policy: open an issue at https://github.com/BisMan-Catholic/VPNBar/issues.
