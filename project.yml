@@ -4,7 +4,7 @@ name: VPNBar
 settings:
   base:
     APP_BUNDLE_ID: com.donavanbecker.VPNBar
-    MARKETING_VERSION: "1.0.0"
+    MARKETING_VERSION: "1.3.0"
     CURRENT_PROJECT_VERSION: "1"
     MACOSX_DEPLOYMENT_TARGET: "26.0"
     SWIFT_VERSION: "5.0"
